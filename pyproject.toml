@@ -50,6 +50,7 @@ dependencies = [
     "scipy>=1.6",
     "segyio>1.8.0",
     "shapely>=2.0.4",
+    "surfio",
     "typing_extensions",
     "xtgeoviz",
 ]
