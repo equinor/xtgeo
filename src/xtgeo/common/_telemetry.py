@@ -406,8 +406,8 @@ class _Telemetry:
             When a script makes its first XTGeo call (such as
             ``xtgeo.surface_from_file(...)``), that caller loads the Azure
             handler synchronously. If another thread hits XTGeo at the same
-            time, its events wait in ``self._pending`` and are flushed right
-            after the handler is ready.
+            time, its events wait in ``self._pending`` and are sent to the
+            handler right after it is ready.
 
         Repeatable ``api_error`` records are capped at ``_MAX_PENDING_RECORDS``
         during startup so error bursts cannot grow memory without bound, while
@@ -699,10 +699,14 @@ _telemetry: _Telemetry | None = None
 def configure_telemetry() -> None:
     """Set up optional telemetry at ``import xtgeo`` time.
 
-    Claims ``sys.monitoring`` slot 4 (or 3 as fallback) so we stay out of the
-    way of debuggers, coverage tools, and profilers (slots 0-2). Does nothing
-    when running Python < 3.12, when ``DISABLE_FMU_AZURE_LOGGING`` is set, when
-    no ``atlas_telemetry`` plugin is installed, or when both slots are busy.
+    Python 3.12+ ``sys.monitoring`` provides 6 tool slots (0-5) so multiple
+    tools can listen to interpreter events without overwriting each other.
+    Slots 0-2 and 5 are reserved for debuggers, coverage tools, profilers,
+    and optimizers, so XTGeo claims slot 4 (or 3 as fallback).
+
+    Does nothing when running Python < 3.12, when
+    ``DISABLE_FMU_AZURE_LOGGING`` is set, when no ``atlas_telemetry`` plugin
+    is installed, or when both slots are busy.
     """
     global _telemetry
     monitor = getattr(sys, "monitoring", None)
@@ -727,6 +731,9 @@ def configure_telemetry() -> None:
             telemetry.shutdown()
             return
         _telemetry = telemetry
+        # On Unix, run reset_after_fork() in forked child processes (e.g.
+        # multiprocessing workers) so they drop the parent's handler and locks
+        # instead of inheriting a dead background exporter thread.
         if hasattr(os, "register_at_fork"):
             os.register_at_fork(after_in_child=telemetry.reset_after_fork)
         atexit.register(telemetry.shutdown)

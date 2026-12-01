@@ -102,8 +102,8 @@ def _run_script(
     """Run ``script`` in a fresh Python process and return recorded telemetry events.
 
     Sets up a fake ``atlas_telemetry`` plugin in ``tmp_path`` that writes
-    flushed records to ``records.jsonl`` so tests can check end-to-end behavior
-    without talking to Azure.
+    flushed records to ``records.jsonl`` (JSON Lines, one JSON object per line)
+    so tests can check end-to-end behavior without talking to Azure.
     """
     (tmp_path / "xtgeo_test_site.py").write_text(_SITE_PLUGIN, encoding="utf-8")
     env = {
