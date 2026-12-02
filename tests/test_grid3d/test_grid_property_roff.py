@@ -1,4 +1,5 @@
 import io
+from pathlib import Path
 
 import hypothesis.strategies as st
 import numpy as np
@@ -87,6 +88,63 @@ def test_roff_prop_read_xtgeo(tmp_path, xtgeo_property):
     assert xtgeo_property.dtype == xtgeo_property2.dtype
     assert np.all(xtgeo_property.values == xtgeo_property2.values)
     assert xtgeo_property.codes == xtgeo_property2.codes
+
+
+@pytest.mark.parametrize("roff_format", [roffio.Format.BINARY, roffio.Format.ASCII])
+@pytest.mark.parametrize(
+    "scalar_value, scalar_name",
+    [(True, True), (True, False), (False, True), (False, False)],
+)
+def test_read_single_facies(
+    tmp_path: Path, roff_format: roffio.Format, scalar_value: bool, scalar_name: bool
+) -> None:
+    path = tmp_path / "facies.roff"
+    roffio.write(
+        path,
+        {
+            "filedata": {"filetype": "parameter"},
+            "dimensions": {"nX": 2, "nY": 1, "nZ": 1},
+            "parameter": {
+                "name": "FACIES",
+                "codeValues": np.int32(7)
+                if scalar_value
+                else np.array([7], dtype=np.int32),
+                "codeNames": "Sandstone" if scalar_name else ["Sandstone"],
+                "data": np.array([7, 7], dtype=np.int32),
+            },
+        },
+        roff_format=roff_format,
+    )
+
+    prop = xtgeo.gridproperty_from_file(path, name="FACIES")
+
+    assert prop.isdiscrete
+    assert prop.codes == {7: "Sandstone"}
+    np.testing.assert_array_equal(prop.values, np.full((2, 1, 1), 7))
+
+
+@pytest.mark.parametrize("roff_format", [roffio.Format.BINARY, roffio.Format.ASCII])
+def test_read_byte_facies_codes(tmp_path: Path, roff_format: roffio.Format) -> None:
+    path = tmp_path / "facies.roff"
+    roffio.write(
+        path,
+        {
+            "filedata": {"filetype": "parameter"},
+            "dimensions": {"nX": 2, "nY": 1, "nZ": 1},
+            "parameter": {
+                "name": "FACIES",
+                "codeValues": bytes([7, 42]),
+                "codeNames": ["Sandstone", "Shale"],
+                "data": np.array([7, 42], dtype=np.int32),
+            },
+        },
+        roff_format=roff_format,
+    )
+
+    prop = xtgeo.gridproperty_from_file(path, name="FACIES")
+
+    assert prop.codes == {7: "Sandstone", 42: "Shale"}
+    np.testing.assert_array_equal(prop.values, np.array([7, 42]).reshape(2, 1, 1))
 
 
 @given(roff_parameters())
