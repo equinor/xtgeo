@@ -471,7 +471,18 @@ class _Telemetry:
                     monitor.set_local_events(tool_id, code, monitor.events.PY_START)
 
     def start(self, tool_id: int) -> None:
-        """Register ``PY_START`` (local) and ``PY_UNWIND`` (global) callbacks."""
+        """Register ``sys.monitoring`` callbacks for public API calls and errors.
+
+        Attaches two Python monitoring events to ``tool_id``:
+
+        - ``PY_START`` (calls ``on_call``): fires when a function starts.
+          Enabled locally on each discovered public XTGeo code object so
+          unrelated user and library code is not slowed down.
+        - ``PY_UNWIND`` (calls ``on_error``): fires when a function exits via
+          an unhandled exception. Enabled globally because CPython only
+          supports global ``PY_UNWIND`` events; ``on_error`` immediately
+          ignores non-XTGeo code objects.
+        """
         self._tool_id = tool_id
         monitor = sys.monitoring
         monitor.register_callback(tool_id, monitor.events.PY_START, self.on_call)
@@ -561,7 +572,14 @@ class _Telemetry:
         )
 
     def on_call(self, code: CodeType, _offset: int) -> object:
-        """Record the first external call to a public API and turn off repeat hooks.
+        """Record the first external call to a public API, then stop monitoring it.
+
+        Telemetry only needs to know that an API was used at least once per
+        process, not how many times it ran. Once every public name for ``code``
+        has been recorded (and the handler is loaded), returning
+        ``sys.monitoring.DISABLE`` tells Python not to invoke ``on_call`` again
+        for that code object. This avoids duplicate events and keeps repeated
+        calls in tight loops fast.
 
         Example:
             If user code reads ``grid.ncol`` 10,000 times in a loop, the first
