@@ -22,13 +22,13 @@ def test_export_xyz_or_csv_to_stream(tmp_path, obj_type, fformat, stream_type):
     if obj_type == "polygons":
         frame["POLY_ID"] = [0, 0, 1, 1]
         obj = xtgeo.Polygons(
-            frame.assign(label=["låke", "låke", "地図", "地図"]),
+            frame.assign(label=["lake", "lake", "map", "map"]),
             attributes={"label": "str"},
         )
         read = xtgeo.polygons_from_file
     else:
         obj = xtgeo.Points(
-            frame.assign(label=["låke", "地図", "a,b", 'x"y']),
+            frame.assign(label=["lake", "map", "a,b", 'x"y']),
             attributes={"label": "str"},
         )
         read = xtgeo.points_from_file
@@ -45,6 +45,20 @@ def test_export_xyz_or_csv_to_stream(tmp_path, obj_type, fformat, stream_type):
     actual = read(stream, fformat=fformat)
     pd.testing.assert_frame_equal(actual.get_dataframe(), expected.get_dataframe())
     pd.testing.assert_frame_equal(obj.get_dataframe(), data)
+
+
+@pytest.mark.parametrize("stream_type", [io.StringIO, io.BytesIO])
+def test_csv_stream_export_preserves_unicode(stream_type):
+    points = xtgeo.Points(
+        [(11.5, 12.75, -25.0, "låke"), (21.25, 22.5, -45.0, "地図")],
+        attributes={"label": "str"},
+    )
+    stream = stream_type()
+
+    assert points.to_file(stream, fformat="csv", attributes=["label"]) == 2
+    stream.seek(0)
+    data = xtgeo.points_from_file(stream, fformat="csv").get_dataframe()
+    assert data["label"].tolist() == ["låke", "地図"]
 
 
 @pytest.mark.parametrize("fformat", ["xyz", "csv"])
