@@ -37,7 +37,7 @@ class RoffParameter:
         values (array of int32 or float, or bytes): One value per cell in c
             order.
         code_names (List of str): The name of the coded value.
-        code_values (array of int32): The code values.
+        code_values (array of int32 or bytes): The code values.
     """
 
     nx: int
@@ -48,7 +48,7 @@ class RoffParameter:
     values: np.ndarray | bytes
 
     code_names: list[str] | None = None
-    code_values: np.ndarray | None = None
+    code_values: np.ndarray | bytes | None = None
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, RoffParameter):
@@ -294,12 +294,20 @@ class RoffParameter:
                 if found[tag][key] is not None:
                     roff[translated] = found[tag][key]
 
+        # ROFF writers can encode singleton facies codes as scalars.
+        code_names = roff.get("code_names")
+        if isinstance(code_names, str):
+            code_names = [code_names]
+        code_values = roff.get("code_values")
+        if isinstance(code_values, (int, np.integer)):
+            code_values = np.atleast_1d(code_values)
+
         return RoffParameter(
             nx=roff["nx"],
             ny=roff["ny"],
             nz=roff["nz"],
             name=roff["name"],
             values=roff["values"],
-            code_names=roff.get("code_names"),
-            code_values=roff.get("code_values"),
+            code_names=code_names,
+            code_values=code_values,
         )
