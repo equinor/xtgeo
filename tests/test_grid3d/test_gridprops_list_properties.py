@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 import roffio
+from typing_extensions import Buffer
 
 from xtgeo.common.exceptions import InvalidFileFormatError
 from xtgeo.grid3d import list_gridproperties
@@ -62,16 +63,18 @@ def test_list_properties_from_roff(testdata_path, test_file, expected):
     assert list_gridproperties(testdata_path / test_file) == expected
 
 
-def test_list_binary_roff_properties_skips_payload():
+def test_list_binary_roff_properties_skips_payload() -> None:
+    """List binary property names without reading their data or moving the stream."""
+
     class CountingStream(io.BytesIO):
         bytes_read = 0
 
-        def read(self, size=-1):
+        def read(self, size: int = -1, /) -> bytes:
             data = super().read(size)
             self.bytes_read += len(data)
             return data
 
-        def readinto(self, buffer):
+        def readinto(self, buffer: Buffer, /) -> int:
             count = super().readinto(buffer)
             self.bytes_read += count
             return count
@@ -92,7 +95,8 @@ def test_list_binary_roff_properties_skips_payload():
     assert stream.bytes_read < values.nbytes
 
 
-def test_list_ascii_roff_properties_preserves_name_order(tmp_path):
+def test_list_ascii_roff_properties_preserves_name_order(tmp_path: Path) -> None:
+    """List ASCII property names in file order, regardless of tag key order."""
     path = tmp_path / "properties.roffasc"
     roffio.write(
         path,
