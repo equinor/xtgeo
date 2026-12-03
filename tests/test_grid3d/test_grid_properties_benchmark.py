@@ -4,6 +4,7 @@ import pathlib
 import numpy as np
 import pytest
 import resfo
+import roffio
 
 import xtgeo
 from xtgeo.grid3d import GridProperties
@@ -133,3 +134,22 @@ def test_benchmark_gridproperties_from_unrst_synthetic_big(
 
     props = benchmark(run)
     assert len(props.props) == len(synthetic_unrst_case["names"])
+
+
+@pytest.mark.benchmark(group="xtgeo.list_gridproperties")
+def test_benchmark_list_roff_properties(benchmark, tmp_path):
+    path = tmp_path / "properties.roff"
+    cells = 4_000_000
+    roffio.write(
+        path,
+        [
+            ("filedata", {"filetype": "parameter"}),
+            ("dimensions", {"nX": 200, "nY": 200, "nZ": 100}),
+            ("parameter", {"name": "PORO", "data": np.full(cells, 0.2, np.float32)}),
+            ("parameter", {"name": "PERMX", "data": np.full(cells, 100.0, np.float32)}),
+        ],
+    )
+
+    names = benchmark(xtgeo.list_gridproperties, path)
+
+    assert names == ["PORO", "PERMX"]
