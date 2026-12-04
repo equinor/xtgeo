@@ -31,9 +31,10 @@ def read_roff_properties(xtg_file: FileWrapper) -> Generator[str, None, None]:
             mark = xtg_file.file.tell()
         with roffio.lazy_read(xtg_file.file) as roff_iter:
             for tag_name, tag_group in roff_iter:
-                for keyword, value in tag_group:
-                    if tag_name == "parameter" and keyword == "name":
-                        yield value
+                for item in tag_group:
+                    # Unpacking would read the value of a lazy ROFF array.
+                    if tag_name == "parameter" and item[0] == "name":
+                        yield item[1]
     finally:
         if is_stream:
             xtg_file.file.seek(mark)
