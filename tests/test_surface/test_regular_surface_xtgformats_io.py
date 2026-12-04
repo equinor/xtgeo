@@ -16,6 +16,7 @@ def benchmark_surface_fixture(testdata_path):
     )
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="import/export")
 def test_benchmark_xtgregsurf_export(benchmark, tmp_path, benchmark_surface):
     """Test exporting to xtgregsurf format."""
@@ -28,6 +29,7 @@ def test_benchmark_xtgregsurf_export(benchmark, tmp_path, benchmark_surface):
     benchmark(write)
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="import/export")
 def test_benchmark_xtgregsurf_import(benchmark, tmp_path, benchmark_surface):
     """Test exporting to xtgregsurf format."""
@@ -47,6 +49,7 @@ def test_benchmark_xtgregsurf_import(benchmark, tmp_path, benchmark_surface):
     assert_allclose(benchmark_surface.values, surf2.values)
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="import/export")
 def test_surface_hdf5_export_blosc(benchmark, tmp_path, benchmark_surface):
     fname = tmp_path / "benchmark_surface.h5"
@@ -57,6 +60,7 @@ def test_surface_hdf5_export_blosc(benchmark, tmp_path, benchmark_surface):
     benchmark(write)
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="import/export")
 def test_surface_hdf5_import_blosc(benchmark, tmp_path, benchmark_surface):
     fname = tmp_path / "benchmark_surface.h5"

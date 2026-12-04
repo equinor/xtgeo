@@ -15,6 +15,7 @@ RFILE2 = pathlib.Path("3dgrids/reek/REEK.UNRST")
 FFILE1 = pathlib.Path("polygons/reek/1/top_upper_reek_faultpoly.zmap")
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="statistical_maps_from_3dprops")
 def test_avg02(tmp_path, generate_plot, testdata_path):
     """Make average map from Reek Eclipse."""
@@ -74,6 +75,7 @@ def test_avg02(tmp_path, generate_plot, testdata_path):
     assert avgmap.values.mask.sum() == 2962
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="statistical_maps_from_3dprops")
 def test_avg03(tmp_path, generate_plot, testdata_path):
     """Make average map from Reek Eclipse, speed up by zone_avgrd."""
@@ -134,6 +136,7 @@ def test_avg03(tmp_path, generate_plot, testdata_path):
     assert avgmap.values.mask.sum() == 2969
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="statistical_maps_from_3dprops")
 def test_avg_irregular_zone_layout(testdata_path):
     """Average map from Reek with irregular (non-layered) zone layout."""

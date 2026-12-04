@@ -13,6 +13,7 @@ ROFF1_GRID = pathlib.Path("3dgrids/eme/1/emerald_hetero_grid.roff")
 ROFF1_PROPS = pathlib.Path("3dgrids/eme/1/emerald_hetero.roff")
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="statistical_maps_from_3dprops")
 def test_hcpvfz1(tmp_path, generate_plot, testdata_path):
     """HCPV thickness map."""
@@ -84,6 +85,7 @@ def test_hcpvfz1(tmp_path, generate_plot, testdata_path):
         hcmap2.quickplot(filename=tmp_path / "quickplot_hcpv_zavg_coarsen.png")
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="statistical_maps_from_3dprops")
 def test_hcpvfz_irregular_zone_layout(testdata_path):
     """HCPV thickness map with irregular (non-layered) zone layout."""

@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     from pytest_benchmark.fixture import BenchmarkFixture
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="import/export")
 def test_benchmark_cube_export(
     benchmark: BenchmarkFixture, tmp_path: Path, testdata_path: str
@@ -31,6 +32,7 @@ def test_benchmark_cube_export(
     benchmark(write)
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="import/export")
 def test_benchmark_cube_import(
     benchmark: BenchmarkFixture, testdata_path: str, tmp_path: Path
