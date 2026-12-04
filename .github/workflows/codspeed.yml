@@ -40,4 +40,30 @@ jobs:
           mode: simulation
           token: ${{ secrets.CODSPEED_TOKEN }}
           run: |
-            uv run --no-sync pytest tests/ --codspeed --disable-warnings
+            uv run --no-sync pytest tests/ --codspeed --disable-warnings -m "not walltime"
+
+  walltime:
+    name: Run walltime benchmarks
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup xtgeo
+        uses: "./.github/actions/setup_xtgeo"
+        with:
+          python-version: "3.13"
+          os: ubuntu-latest
+
+      - name: Setup testdata
+        uses: "./.github/actions/setup_testdata"
+
+      - name: Run the walltime benchmarks
+        uses: CodSpeedHQ/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c # v5.8.0
+        with:
+          mode: walltime
+          token: ${{ secrets.CODSPEED_TOKEN }}
+          run: |
+            uv run --no-sync pytest tests/ --codspeed --disable-warnings -m walltime

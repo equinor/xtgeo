@@ -68,12 +68,14 @@ def synthetic_unrst_case(tmp_path_factory):
     ],
     ids=lambda case: case["id"],
 )
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="gridproperties.scan_dates")
 def test_benchmark_scan_dates(benchmark, case, testdata_path):
     benchmark(GridProperties.scan_dates, pathlib.Path(testdata_path) / case["unrst"])
 
 
 @pytest.mark.bigtest
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="gridproperties.scan_dates")
 def test_benchmark_scan_dates_synthetic_big(benchmark, synthetic_unrst_case):
     benchmark(GridProperties.scan_dates, synthetic_unrst_case["unrst"])
@@ -99,6 +101,7 @@ def test_benchmark_scan_dates_synthetic_big(benchmark, synthetic_unrst_case):
     ],
     ids=lambda case: case["id"],
 )
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="xtgeo.gridproperties_from_file")
 def test_benchmark_gridproperties_from_unrst(benchmark, case, testdata_path):
     grid = xtgeo.grid_from_file(
@@ -119,6 +122,7 @@ def test_benchmark_gridproperties_from_unrst(benchmark, case, testdata_path):
 
 
 @pytest.mark.bigtest
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="xtgeo.gridproperties_from_file")
 def test_benchmark_gridproperties_from_unrst_synthetic_big(
     benchmark, synthetic_unrst_case
@@ -136,6 +140,7 @@ def test_benchmark_gridproperties_from_unrst_synthetic_big(
     assert len(props.props) == len(synthetic_unrst_case["names"])
 
 
+@pytest.mark.walltime
 @pytest.mark.benchmark(group="xtgeo.list_gridproperties")
 def test_benchmark_list_roff_properties(benchmark, tmp_path):
     path = tmp_path / "properties.roff"
