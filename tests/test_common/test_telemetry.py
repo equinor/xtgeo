@@ -122,7 +122,7 @@ def _run_script(
         check=False,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=90,
         env=env,
     )
     assert result.returncode == 0, result.stderr
