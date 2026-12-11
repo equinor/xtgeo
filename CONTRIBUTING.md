@@ -303,6 +303,9 @@ this hack will not work. The only solution is to close and re-open RMS everytime
 C code is compiled.
 
 ## Benchmarking tests
+**Note:** Running benchmark tests are currently disabled as part
+of the PR checks as we do not have a license to run Codspeed.
+
 For changes that may affect code speed, the contributor should run
 benchmarking tests as part of their PR so that code speed can be checked.
 To do this, follow these steps:
