@@ -27,3 +27,7 @@ updates:
         versions: [">=3.4.5"]
       - dependency-name: "swig"
         versions: [">=4.3.0"]
+      - dependency-name: "pytest"
+        versions: [">=9.2.0"]
+      - dependency-name: "docutils"
+        versions: [">=0.23"]

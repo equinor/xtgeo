@@ -223,6 +223,8 @@ exclude_also = [
 [tool.uv]
 exclude-newer = "1 week"
 # Exclude specific package(s) we maintain for quick iteration
+constraint-dependencies = ["docutils<0.23"]
+# Doc dependency sphinx-rtd-theme requires this
 
 [tool.uv.exclude-newer-package]
 "xtgeoviz" = false
