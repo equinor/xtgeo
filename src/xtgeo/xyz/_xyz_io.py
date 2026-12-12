@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import contextlib
 from copy import deepcopy
-from io import StringIO
-from typing import TYPE_CHECKING, Any, Iterable, Literal, TypeGuard
+from io import BytesIO, StringIO
+from typing import TYPE_CHECKING, Any, Iterable, Literal, TextIO, TypeGuard
 
 import numpy as np
 import pandas as pd
@@ -366,7 +366,7 @@ def to_file(
     """Export XYZ (Points/Polygons) to file.
 
     Args:
-        pfile (str): Name of file
+        pfile: Output path, or a writable BytesIO/StringIO for XYZ and CSV.
         fformat (str): File format xyz/poi/pol/rms_attr/rms_wellpicks/csv/parquet,
             dependent if Points or Polygons
         attributes (bool or list): List of extra columns to export (some formats)
@@ -402,11 +402,7 @@ def to_file(
         return ncount
 
     if fformat is None or fformat in FileFormat.XYZ.value:
-        # NB! reuse export_rms_attr function, but no attributes
-        # are possible
-        ncount = export_rms_attr(
-            xyz, wrapped_file.name, attributes=False, pfilter=pfilter
-        )
+        ncount = _export_xyz(xyz, wrapped_file.name, pfilter)
 
     elif fformat in FileFormat.RMS_ATTR.value:
         ncount = export_rms_attr(
@@ -450,6 +446,50 @@ def to_file(
     return ncount
 
 
+def _filter_export_rows(
+    df: pd.DataFrame, pfilter: dict[str, list[str]] | None
+) -> pd.DataFrame:
+    if pfilter:
+        for key, values in pfilter.items():
+            if key not in df.columns:
+                raise KeyError(
+                    f"The requested pfilter key {key} was not found in dataframe. "
+                    f"Valid keys are {df.columns}"
+                )
+            df = df.loc[df[key].isin(values)]
+    return df
+
+
+def _text_destination(
+    pfile: FileLike,
+) -> contextlib.AbstractContextManager[TextIO | BytesIO | StringIO]:
+    if isinstance(pfile, (BytesIO, StringIO)):
+        return contextlib.nullcontext(pfile)
+    return open(pfile, "w")
+
+
+def _export_xyz(
+    xyz: Points | Polygons,
+    pfile: FileLike,
+    pfilter: dict[str, list[str]] | None,
+) -> int:
+    df = xyz.get_dataframe()
+    if df.empty:
+        logger.warning("Nothing to export")
+        return 0
+
+    df.fillna(value=999.0, inplace=True)
+    df = _filter_export_rows(df, pfilter)
+    if _is_polygons(xyz) and xyz._pname in df.columns:
+        df = _convert_idbased_xyz(xyz, df)
+
+    columns = [xyz._xname, xyz._yname, xyz.zname]
+    with _text_destination(pfile) as destination:
+        df.to_csv(destination, sep=" ", header=False, columns=columns, index=False)
+
+    return len(df.index)
+
+
 def export_rms_attr(
     xyz: Points | Polygons,
     pfile: str,
@@ -484,16 +524,7 @@ def export_rms_attr(
 
     logger.info("Attributes is %s", attributes)
 
-    # apply pfilter if any
-    if pfilter:
-        for key, val in pfilter.items():
-            if key in df.columns:
-                df = df.loc[df[key].isin(val)]
-            else:
-                raise KeyError(
-                    f"The requested pfilter key {key} was not found in dataframe. "
-                    f"Valid keys are {df.columns}"
-                )
+    df = _filter_export_rows(df, pfilter)
 
     if _is_polygons(xyz):
         if not attributes and xyz._pname in df.columns:
@@ -542,7 +573,7 @@ def export_rms_attr(
 
 def export_table(
     xyz: Points | Polygons,
-    pfile: str,
+    pfile: FileLike,
     file_format: Literal["csv", "parquet"] = "csv",
     attributes: bool | list[str] | None = False,
     pfilter: dict[str, list[str]] | None = None,
@@ -550,7 +581,7 @@ def export_table(
     """Export to CSV or Parquet file.
 
     Args:
-        pfile: Output file path.
+        pfile: Output path or memory stream.
         file_format: "csv" or "parquet".
         attributes: bool or list. If True, use all attributes.
         pfilter: Optional filter dict.
@@ -568,16 +599,8 @@ def export_table(
     if file_format == "csv":
         df = df.fillna(value=999.0)
 
-    # Apply filter if any (Points only)
-    if _is_points(xyz) and pfilter:
-        for key, val in pfilter.items():
-            if key in df.columns:
-                df = df.loc[df[key].isin(val)]
-            else:
-                raise KeyError(
-                    f"The requested pfilter key {key} was not found in dataframe. "
-                    f"Valid keys are {df.columns}"
-                )
+    if _is_points(xyz):
+        df = _filter_export_rows(df, pfilter)
 
     # Select columns based on type and attributes
     if _is_polygons(xyz) and not attributes:
@@ -623,8 +646,8 @@ def export_table(
             df = df[[xyz._xname, xyz._yname, xyz._zname] + attributes]
     # Export
     if file_format == "csv":
-        with open(pfile, "w") as fc:
-            df.to_csv(fc, index=False)
+        with _text_destination(pfile) as destination:
+            df.to_csv(destination, index=False)
     elif file_format == "parquet":
         df.to_parquet(pfile, index=False)
     else:

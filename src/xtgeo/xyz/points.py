@@ -638,7 +638,8 @@ class Points(XYZ):
         """Export Points to file.
 
         Args:
-            pfile (str): Name of file
+            pfile: Output path, or a writable BytesIO/StringIO for XYZ and CSV.
+                Memory streams are written from their current position and left open.
             fformat (str): File format xyz/poi/pol/csv/parquet/rms_attr
             attributes (bool or list): List of extra columns to export (some formats)
                 or True for all attributes present
