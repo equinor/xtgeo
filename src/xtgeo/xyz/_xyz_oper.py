@@ -141,8 +141,8 @@ def operation_polygons_v1(
     dataframe = xyz.get_dataframe()
     dataframe[xyz.zname] = zcor
     # removing rows where Z column is undefined
-    dataframe.dropna(how="any", subset=[xyz.zname], inplace=True)
-    dataframe.reset_index(inplace=True, drop=True)
+    dataframe = dataframe.dropna(how="any", subset=[xyz.zname])
+    dataframe = dataframe.reset_index(drop=True)
     xyz.set_dataframe(dataframe)
     logger.info("Operations of points inside polygon(s)... done")
 
@@ -202,7 +202,7 @@ def operation_polygons_v2(
         dataframe.loc[tmpdf._TMP == 1, xyz.zname] = value
     elif opname == "eli":
         dataframe = dataframe[tmpdf._TMP == 0]
-        dataframe.reset_index(inplace=True, drop=True)
+        dataframe = dataframe.reset_index(drop=True)
     else:
         raise KeyError(f"The opname={opname} is not one of {allowed_opname}")
 
@@ -483,8 +483,8 @@ def get_fence(
     df = pd.concat([df0, df2], axis=0, ignore_index=True)
 
     # duplicates may still exist; skip those
-    df.drop_duplicates(subset=[fence.xname, fence.yname], keep="first", inplace=True)
-    df.reset_index(inplace=True, drop=True)
+    df = df.drop_duplicates(subset=[fence.xname, fence.yname], keep="first")
+    df = df.reset_index(drop=True)
     fence.set_dataframe(df)
 
     if name:
@@ -543,7 +543,7 @@ def snap_surface(xyz: XYZ, surf: RegularSurface, activeonly: bool = True) -> Non
     if activeonly:
         dataframe[xyz.zname] = zval
         dataframe = dataframe[dataframe[xyz.zname] < UNDEF_LIMIT]
-        dataframe.reset_index(inplace=True, drop=True)
+        dataframe = dataframe.reset_index(drop=True)
     else:
         old_z = np.asarray(
             xyz.get_dataframe()[xyz.zname].to_numpy(dtype=float, copy=False)

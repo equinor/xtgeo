@@ -64,9 +64,9 @@ def rescale(self, delta=0.15, tvdrange=None):
 
     dfr = pd.concat([dfr1, dfr, dfr2], sort=False)
 
-    dfr.drop_duplicates(inplace=True)
+    dfr = dfr.drop_duplicates()
     dfr[self.mdlogname] = dfr.index
-    dfr.reset_index(inplace=True, drop=True)
+    dfr = dfr.reset_index(drop=True)
 
     for lname in dfr.columns:
         if lname in self.wlogtypes:
@@ -154,7 +154,7 @@ def make_ijk_from_grid(self, grid, grid_id="", activeonly=True):
     # establish a Points instance and make points dataframe from well trajectory X Y Z
     wpoints = Points()
     wpdf = self.get_dataframe().loc[:, [self.xname, self.yname, self.zname]]
-    wpdf.reset_index(inplace=True, drop=True)
+    wpdf = wpdf.reset_index(drop=True)
     wpoints.set_dataframe(wpdf)
 
     # column names

@@ -143,7 +143,7 @@ class XYZ(ABC):
         if isinstance(newname, str):
             if oldname and self.get_dataframe(copy=False) is not None:
                 dataframe = self.get_dataframe()
-                dataframe.rename(columns={oldname: newname}, inplace=True)
+                dataframe = dataframe.rename(columns={oldname: newname})
                 self.set_dataframe(dataframe)
         else:
             raise ValueError(f"Wrong type of input to {newname}; must be string")
@@ -170,7 +170,7 @@ class XYZ(ABC):
 
         # replace column name
         df = self.get_dataframe(copy=True)
-        df.rename(columns={oldname: newname}, inplace=True)
+        df = df.rename(columns={oldname: newname})
         self.set_dataframe(df)
 
     @abstractmethod
@@ -281,7 +281,7 @@ class XYZ(ABC):
                     raise ValueError(f"The column {cname} is not present.")
                 logger.info("Trying to delete %s, but it is not present.", cname)
             else:
-                dataframe.drop(cname, axis=1, inplace=True)
+                dataframe = dataframe.drop(cname, axis=1)
                 self.set_dataframe(dataframe)
 
     def get_nwells(self, well_name_column: str = "WellName") -> int:

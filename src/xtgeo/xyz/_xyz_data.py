@@ -369,7 +369,7 @@ class _XYZData:
         self._ensure_consistency_attr_types()
         self._ensure_consistency_attr_records()
         self._ensure_consistency_df_dtypes()
-        self._df.reset_index(drop=True, inplace=True)
+        self._df.index = pd.RangeIndex(len(self._df))
 
         self._hash = (
             jhash(self._df),
@@ -517,7 +517,10 @@ class _XYZData:
             raise ValueError("New log name exists already")
 
         # rename in dataframe
-        self._df.rename(index=str, columns={attrname: newname}, inplace=True)
+        self._df.index = self._df.index.map(str)
+        self._df.columns = self._df.columns.map(
+            lambda col: newname if col == attrname else col
+        )
 
         self._attr_types[newname] = self._attr_types.pop(attrname)
         self._attr_records[newname] = self._attr_records.pop(attrname)
@@ -587,7 +590,7 @@ class _XYZData:
 
             lcount += 1
             logger.debug("Actually deleting %s", logn)
-            self._df.drop(logn, axis=1, inplace=True)
+            del self._df[logn]
 
         self.ensure_consistency()
 

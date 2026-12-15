@@ -272,8 +272,7 @@ def _rmsapi_xyz_to_dataframe(
     else:
         raise RuntimeError(f"Unknown error in getting data from RMS: {type(roxxyz)}")
 
-    dfr.reset_index(drop=True, inplace=True)
-    return dfr
+    return dfr.reset_index(drop=True)
 
 
 def _infer_type(values: npt.NDArray) -> Literal["str", "float", "int"]:

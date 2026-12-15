@@ -685,7 +685,7 @@ class GridProperties(_Grid3D):
 
         if datesonly and dataframe:
             assert isinstance(dlist, pd.DataFrame)
-            dlist.drop("SEQNUM", axis=1, inplace=True)
+            dlist = dlist.drop("SEQNUM", axis=1)
 
         if datesonly and not dataframe:
             dlist = [date for (_, date) in dlist]

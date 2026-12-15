@@ -35,7 +35,7 @@ def get_zonation_points(
     # as zlog is float64; need to convert to int array with high number as undef
     if scopy.zonelogname is not None:
         if use_undef:
-            dataframe.dropna(subset=[scopy.zonelogname], inplace=True)
+            dataframe = dataframe.dropna(subset=[scopy.zonelogname])
         zlog = dataframe[scopy.zonelogname].to_numpy(copy=True)
         zlog[np.isnan(zlog)] = UNDEF_DISC
         zlog = np.rint(zlog).astype(int)
