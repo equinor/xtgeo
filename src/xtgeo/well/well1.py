@@ -1252,7 +1252,7 @@ class Well:
         keep = (self.xname, self.yname, self.zname)
         for col in dfr.columns:
             if col not in keep:
-                dfr.drop(labels=col, axis=1, inplace=True)
+                dfr = dfr.drop(labels=col, axis=1)
         dfr["POLY_ID"] = 1
 
         if not skipname:
@@ -1295,7 +1295,7 @@ class Well:
         if tvdmin is not None:
             poly_df = poly.get_dataframe()
             poly_df = poly_df[poly_df[poly.zname] >= tvdmin]
-            poly_df.reset_index(drop=True, inplace=True)
+            poly_df = poly_df.reset_index(drop=True)
             poly.set_dataframe(poly_df)
 
         return poly.get_fence(distance=sampling, nextend=nextend, asnumpy=asnumpy)
@@ -1457,7 +1457,7 @@ class Well:
             dxlist.append(dxf)
 
         dff = pd.concat(dxlist)
-        dff.reset_index(inplace=True, drop=True)
+        dff = dff.reset_index(drop=True)
 
         logger.debug("Dataframe from well:\n%s", dff)
         return dff
