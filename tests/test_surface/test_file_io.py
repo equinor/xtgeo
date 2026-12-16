@@ -30,7 +30,7 @@ def surfaces(draw):
                 st.floats(
                     allow_nan=False,
                     max_value=UNDEF_MAP_IRAPA - 1,
-                    min_value=-UNDEF_MAP_IRABA + 1,
+                    min_value=-UNDEF_MAP_IRAPA + 1,
                 ),
                 min_size=ncol * nrow,
                 max_size=ncol * nrow,
