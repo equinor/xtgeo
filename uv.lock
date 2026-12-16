@@ -3,16 +3,16 @@ revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version < '3.12' and sys_platform == 'win32'",
     "python_full_version < '3.12' and sys_platform == 'emscripten'",
@@ -446,16 +446,16 @@ version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -1788,16 +1788,16 @@ version = "2.5.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz", hash = "sha256:5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf", size = 20873892, upload-time = "2026-11-15T21:32:28.607Z" }
@@ -2586,16 +2586,16 @@ version = "1.18.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -2899,10 +2899,10 @@ version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
@@ -2955,16 +2955,16 @@ version = "3.17.8"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.12.*' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
@@ -3075,6 +3075,70 @@ wheels = [
 ]
 
 [[package]]
+name = "surfio"
+version = "0.0.22"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.12' and sys_platform == 'win32'",
+    "python_full_version < '3.12' and sys_platform == 'emscripten'",
+    "python_full_version < '3.12' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/64/c245ea82264790c2fe5ad04198aa23761ba6486c76154652fbeaf264337c/surfio-0.0.22-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:ebe1d3440136052109a29fe168d985ac4338c20a47f452713e9dcc70f3383064", size = 3136160, upload-time = "2026-07-03T12:05:18.513Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/b5/427d99bcf6c343b43252c4da85e8d17dbf773556070d7e76126c4a990d86/surfio-0.0.22-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f370229c01e2d1a86d38e480f2aeae190fea1cd48a18a2e9530f53653a6bfe40", size = 306008, upload-time = "2026-07-03T12:05:20.252Z" },
+    { url = "https://files.pythonhosted.org/packages/83/1b/44d6153a9d8ecc77df0865c3aa817b74017972785cbff88c2553336d40ee/surfio-0.0.22-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:24035612084419582dd97c9b14722e24bd2521d5bcbf661263397456a604a345", size = 341052, upload-time = "2026-07-03T12:05:21.732Z" },
+    { url = "https://files.pythonhosted.org/packages/91/8b/76f4dfa5b91651bf5fd48f941a4549deb12156407479348425ef4db9e734/surfio-0.0.22-cp311-cp311-win_amd64.whl", hash = "sha256:30ff9cd299d44c7f6188f8a2f8239dd6d2c7ffa83a5a1e70a2f12ea56c314c22", size = 399696, upload-time = "2026-07-03T12:05:23.292Z" },
+    { url = "https://files.pythonhosted.org/packages/48/e4/587322b4e53fc688ba243f4664842fcbf1d265c4717338a1eb2fe1f728f2/surfio-0.0.22-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:9d94194019b72dfcc93df5d5654a95d11a499d830bcb2ac242992bf3358ba256", size = 3131755, upload-time = "2026-07-03T12:05:25.278Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/59/8cddc820aab5d3ada1deca4f972551087926779b3cb30ee1bb2166e3347c/surfio-0.0.22-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:171c1d54a1cc6a602e7a3978306bb634420878097d4d4aa03d37a7357ec50d4e", size = 306030, upload-time = "2026-07-03T12:05:27.007Z" },
+    { url = "https://files.pythonhosted.org/packages/20/94/e747a7fb9ff23f615643f727765a4aa833d6b260c4423ae0432164aa81dd/surfio-0.0.22-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:33254e077d82689bf58aaf7f3c89b4719fbe8e6d3371dbda4e5af9f1d28f6ddd", size = 340885, upload-time = "2026-07-03T12:05:28.45Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/57/7ef15d04edc3b1123d64428b8a427d1aebf71fa97f8e7fce22ef1a1f76fe/surfio-0.0.22-cp312-cp312-win_amd64.whl", hash = "sha256:96e70bdb7022fc5b2f76530ae16a85f96604fa8b10788a67d30e66c867bffdd8", size = 399920, upload-time = "2026-07-03T12:05:30.055Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/5f/30e8e49ebb97643fe9e98b8abf721b6a057fe9076e5e84b031edd9e9892f/surfio-0.0.22-cp313-cp313-macosx_15_0_arm64.whl", hash = "sha256:99d3182519ecee7b7163d5af2ed6e176dd29f57f0b975ec1279f4def20ca45fe", size = 3132482, upload-time = "2026-07-03T12:05:32.532Z" },
+    { url = "https://files.pythonhosted.org/packages/d4/50/1a7d839923dde8e1aa695c537e7cc6389380a5e235306630aa8cf0534f85/surfio-0.0.22-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2d05325715e3d37efeb0a0596f591c010cccb5e53a0e90504393e7ddf5c4e685", size = 306901, upload-time = "2026-07-03T12:05:34.756Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/37/e55d6253103ffb59cbd1d9e51b77bd3c3243c142e4b068cc36ece1eadad9/surfio-0.0.22-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6e31c0b7d025460b7cd6b9c7d5f42f485d47846ceb40c0067f7f528f4d20007f", size = 340797, upload-time = "2026-07-03T12:05:36.191Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/c0/bb9330eb4a4809949cff5c70b06975037a27de8d7d9ddffa25edf030c22c/surfio-0.0.22-cp313-cp313-win_amd64.whl", hash = "sha256:1668b26458c87ee3cdd3138ce5b406945973e8d4bfd3b2854082c1971650171b", size = 399923, upload-time = "2026-07-03T12:05:37.708Z" },
+    { url = "https://files.pythonhosted.org/packages/80/3f/f4048c4536c6dde1837b28b5b2dd2730890c5b06174df138de62d7cba032/surfio-0.0.22-cp314-cp314-macosx_15_0_arm64.whl", hash = "sha256:63f738f4ac02385422c4185643b0cf8e57ef763457fc1ddda5374e434f8aa42e", size = 3132927, upload-time = "2026-07-03T12:05:40.031Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/cd/9dbb649b2d39d610812b5138c0672943918478c13b874fe398287008bea5/surfio-0.0.22-cp314-cp314-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:67056f9f0e1495206b3ce354e9c57d198cae6d810d1059ffd8d5cc80ac6b7730", size = 307318, upload-time = "2026-07-03T12:05:41.885Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/b8/49a5200d4c9162750d6ef23bb455a6c6f7b63a6a303d7ea1daa45724d6fe/surfio-0.0.22-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:be61adeb2c082bf3cf330d75dc1b6cdad0b79059ffdc50fed09dae4643115e60", size = 340898, upload-time = "2026-07-03T12:05:43.332Z" },
+    { url = "https://files.pythonhosted.org/packages/97/20/86b6cfaa0f28ec9f06f732a1061a98b3ffb6391f133cee51733b4cff14c7/surfio-0.0.22-cp314-cp314-win_amd64.whl", hash = "sha256:f9415e91c680d18451a2d08a731c8931e638b975ca9462c7c67253f4415e5423", size = 411420, upload-time = "2026-07-03T12:05:44.739Z" },
+]
+
+[[package]]
+name = "surfio"
+version = "0.0.27"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.15' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'win32'",
+    "python_full_version == '3.12.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.12.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+dependencies = [
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" } },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9a/29/5bc5ec4b7bea7dc10072f9b3a77ea9aedf6a2f3a21feb7d18a008126e26e/surfio-0.0.27-cp312-cp312-macosx_26_0_arm64.whl", hash = "sha256:1125e3ddfcfeb7d9a30c62c7a7c43c7841af87a936c92c4eb8b409883b039d3f", size = 3180661, upload-time = "2026-11-17T11:25:34.464Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/d7/aa7dcedb8934178a5ee685ff27eb2bdf39fc47727f4fa6aa9a937105cce8/surfio-0.0.27-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:75246fee6d70a6817c0a2c1551514b8670790566e824d9ec609ac88e092f7e04", size = 334617, upload-time = "2026-11-17T11:25:36.918Z" },
+    { url = "https://files.pythonhosted.org/packages/73/68/d9d3e672d6ae1629211fd07511b5b57117bf9aac4c24ce9138af9f74de62/surfio-0.0.27-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:3c2ccdd5e3f67fab36eb7aac9b51c62bd71722753ca98bab059df0ed2c9233bc", size = 369205, upload-time = "2026-11-17T11:25:38.314Z" },
+    { url = "https://files.pythonhosted.org/packages/06/5a/b7c9fa6367fd3e127d50280aaa074e5aa369d4ebffd75c6892e538966f3e/surfio-0.0.27-cp312-cp312-win_amd64.whl", hash = "sha256:0747ad9229340c212db5ee7f306e2e5018e719dd8754df9ca151aea1742cce3c", size = 423308, upload-time = "2026-11-17T11:25:39.972Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/20/e314045674ceab05a7fb11c50ce9827c90655e26c0a2d6fc2ddbd0001d5f/surfio-0.0.27-cp313-cp313-macosx_26_0_arm64.whl", hash = "sha256:e876ea574154fc654d72edccf236d64b0d23352275bbde14ec1f89e8427a7b93", size = 3180548, upload-time = "2026-11-17T11:25:41.609Z" },
+    { url = "https://files.pythonhosted.org/packages/05/68/244938a37e73ff0c5aee70dd58cacfa88c1704eb413665fa7eaf57392119/surfio-0.0.27-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:91655c49fca238660ea0714fc1395a048c23117d18e89060a230cea2783ef3d5", size = 335273, upload-time = "2026-11-17T11:25:43.135Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/fc/4f683b541eab02016cf826bd6d1aeeba07cf83aca2e42988f4c1ab7c72fb/surfio-0.0.27-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e2267111efa7be9d26905f64fdbde58d0b20fd1962c295090e811fa5ecb2883d", size = 369159, upload-time = "2026-11-17T11:25:44.531Z" },
+    { url = "https://files.pythonhosted.org/packages/46/58/223693ab93ec7d033f15e640ae6aba8d2465f7ad4c7d6258902b7b83787e/surfio-0.0.27-cp313-cp313-win_amd64.whl", hash = "sha256:da4ac1e03bc632d4bf727998d3c85a82b2abcb826a6e90367d1485efbe156c85", size = 423411, upload-time = "2026-11-17T11:25:46.113Z" },
+    { url = "https://files.pythonhosted.org/packages/07/4b/1d281ac9d329093100f37f9093f45065a6a98a1d19a99190e9e8602e5692/surfio-0.0.27-cp314-cp314-macosx_26_0_arm64.whl", hash = "sha256:ca124cee5847b4a1a9f19c05a79a229ba7a310546da79612ad9f9cb3dc9d3df2", size = 3181134, upload-time = "2026-11-17T11:25:47.828Z" },
+    { url = "https://files.pythonhosted.org/packages/40/15/ea30b5357c82af80e3d410eafab0d94ab298ede47dd5b574983ed9f3d9cf/surfio-0.0.27-cp314-cp314-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:752cf780600c7223adf0fce493d2f1b02d5f6ed5cf6e5f2954e2991fcb3d905e", size = 335800, upload-time = "2026-11-17T11:25:49.435Z" },
+    { url = "https://files.pythonhosted.org/packages/74/d2/197fb1a48419a54efa5f3eb6731fc2790f9984810b219613c38e505e706f/surfio-0.0.27-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e20959fa63fde2e0330ce0f091ff2ab23dcaf95fb2890c148aa1fac036eff246", size = 369336, upload-time = "2026-11-17T11:25:50.815Z" },
+    { url = "https://files.pythonhosted.org/packages/88/47/17bc9ba786fa16ed7dd85e8674134cbadef49e95284e0ffae4193b48e021/surfio-0.0.27-cp314-cp314-win_amd64.whl", hash = "sha256:eeb770f69b5558cfa76db2a12a4fac647a64bcd7be892bcbafed263fef125884", size = 436332, upload-time = "2026-11-17T11:25:52.309Z" },
+]
+
+[[package]]
 name = "typing-extensions"
 version = "4.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3121,6 +3185,8 @@ dependencies = [
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "segyio" },
     { name = "shapely" },
+    { name = "surfio", version = "0.0.22", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "surfio", version = "0.0.27", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "typing-extensions" },
     { name = "xtgeoviz" },
 ]
@@ -3218,6 +3284,7 @@ requires-dist = [
     { name = "sphinx-autodoc-typehints", marker = "extra == 'docs'" },
     { name = "sphinx-rtd-theme", marker = "extra == 'docs'" },
     { name = "sphinx-tabs", marker = "extra == 'docs'", specifier = "<3.4.5" },
+    { name = "surfio", specifier = ">=0.0.16" },
     { name = "typing-extensions" },
     { name = "xtgeoviz" },
 ]
