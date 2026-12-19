@@ -37,6 +37,28 @@ def fixture_reek_grid_path(testdata_path: str) -> pathlib.Path:
     return pathlib.Path(testdata_path) / "3dgrids/reek"
 
 
+def test_fileformat_hdf_after_write() -> None:
+    """Guess the surface format without rewinding the stream after writing."""
+    surface = xtgeo.RegularSurface(ncol=2, nrow=2, xinc=1, yinc=1, values=[1, 2, 3, 4])
+    stream = io.BytesIO()
+    surface.to_hdf(stream)
+    stream.seek(0, io.SEEK_END)
+    position = stream.tell()
+
+    assert FileWrapper(stream).fileformat() == FileFormat.HDF
+    assert stream.tell() == position
+    assert xtgeo.surface_from_file(stream).values.tolist() == surface.values.tolist()
+
+
+def test_fileformat_text_stream_offset() -> None:
+    """Detect a text header without consuming the caller's stream."""
+    stream = io.StringIO("GOCAD TSurf 1\n")
+    stream.seek(3)
+
+    assert FileWrapper(stream).fileformat(strict=True) == FileFormat.TSURF
+    assert stream.tell() == 3
+
+
 @pytest.mark.parametrize("strict", [False, True])
 def test_fileformat_unknown_empty_memstream(strict: bool) -> None:
     with pytest.raises(InvalidFileFormatError, match="unknown or unsupported"):

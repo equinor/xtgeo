@@ -551,13 +551,14 @@ class FileWrapper:
 
         if isinstance(self.file, (io.BytesIO, io.StringIO)):
             mark = self.file.tell()
-            # Encode to bytes if string
-            if isinstance(self.file, io.StringIO):
-                strbuf = self.file.read(BUFFER_SIZE)
-                buffer = bytearray(strbuf.encode())
-            else:
-                self.file.readinto(buffer)
-            self.file.seek(mark)
+            try:
+                self.file.seek(0)
+                if isinstance(self.file, io.StringIO):
+                    buffer = bytearray(self.file.read(BUFFER_SIZE).encode())
+                else:
+                    self.file.readinto(buffer)
+            finally:
+                self.file.seek(mark)
         else:
             if not self.exists():
                 raise FileNotFoundError(f"File {self.name} does not exist")
