@@ -449,6 +449,7 @@ def to_file(
 def _filter_export_rows(
     df: pd.DataFrame, pfilter: dict[str, list[str]] | None
 ) -> pd.DataFrame:
+    """Keep rows matching every column filter, raising KeyError for unknown columns."""
     if pfilter:
         for key, values in pfilter.items():
             if key not in df.columns:
@@ -463,6 +464,7 @@ def _filter_export_rows(
 def _text_destination(
     pfile: FileLike,
 ) -> contextlib.AbstractContextManager[TextIO | BytesIO | StringIO]:
+    """Open a path for writing or reuse a stream without seeking or closing it."""
     if isinstance(pfile, (BytesIO, StringIO)):
         return contextlib.nullcontext(pfile)
     return open(pfile, "w")
@@ -473,6 +475,7 @@ def _export_xyz(
     pfile: FileLike,
     pfilter: dict[str, list[str]] | None,
 ) -> int:
+    """Write XYZ coordinates and return the row count, including polygon separators."""
     df = xyz.get_dataframe()
     if df.empty:
         logger.warning("Nothing to export")

@@ -12,6 +12,7 @@ import xtgeo
 @pytest.mark.parametrize("fformat", ["xyz", "csv"])
 @pytest.mark.parametrize("stream_type", [io.StringIO, io.BytesIO])
 def test_export_xyz_or_csv_to_stream(tmp_path, obj_type, fformat, stream_type):
+    """Check that stream round-trips match path exports and leave the source intact."""
     frame = pd.DataFrame(
         {
             "X_UTME": [110.25, 115.25, 130.75, 131.75],
@@ -49,6 +50,7 @@ def test_export_xyz_or_csv_to_stream(tmp_path, obj_type, fformat, stream_type):
 
 @pytest.mark.parametrize("stream_type", [io.StringIO, io.BytesIO])
 def test_csv_stream_export_preserves_unicode(stream_type):
+    """Check that Unicode attributes survive a CSV stream round-trip."""
     points = xtgeo.Points(
         [(11.5, 12.75, -25.0, "låke"), (21.25, 22.5, -45.0, "地図")],
         attributes={"label": "str"},
@@ -63,6 +65,7 @@ def test_csv_stream_export_preserves_unicode(stream_type):
 
 @pytest.mark.parametrize("fformat", ["xyz", "csv"])
 def test_point_stream_export_respects_position_and_filter(fformat):
+    """Write only matching points without overwriting the stream prefix."""
     points = xtgeo.Points(
         [(11.5, 12.75, -25.0, "keep"), (21.25, 22.5, -45.0, "discard")],
         attributes={"label": "str"},
