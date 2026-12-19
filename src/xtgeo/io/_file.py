@@ -684,9 +684,12 @@ class FileWrapper:
             with open(file=self.file, mode="r", encoding=encoding) as stream:
                 yield stream
         elif isinstance(self.file, io.BytesIO):
-            with io.TextIOWrapper(buffer=self.file, encoding=encoding) as text_wrapper:
+            text_wrapper = io.TextIOWrapper(buffer=self.file, encoding=encoding)
+            try:
                 text_wrapper.seek(0)
                 yield text_wrapper
+            finally:
+                text_wrapper.detach()
         else:
             # StringIO is already a text stream
             self.file.seek(0)

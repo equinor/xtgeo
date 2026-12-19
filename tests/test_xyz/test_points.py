@@ -1,3 +1,4 @@
+import io
 import itertools
 import pathlib
 
@@ -412,6 +413,22 @@ def test_export_load_rmsformatted_points(
         reloaded_points.get_dataframe().iloc[:, :3],
         check_dtype=False,
     )
+
+
+@pytest.mark.parametrize("binary", [False, True])
+def test_rms_attr_stream_reusable(binary: bool) -> None:
+    """Reading the header must not skip records or close the caller's stream."""
+    data = "Discrete facies\n10 20 30 1\n11 22 33 2\n12 24 36 3\n"
+    stream = io.BytesIO(data.encode()) if binary else io.StringIO(data)
+
+    for _ in range(2):
+        points = xtgeo.points_from_file(stream, fformat="rms_attr")
+        assert points.get_dataframe().values.tolist() == [
+            [10, 20, 30, 1],
+            [11, 22, 33, 2],
+            [12, 24, 36, 3],
+        ]
+        assert not stream.closed
 
 
 def test_io_rms_attrs(
