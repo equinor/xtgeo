@@ -600,7 +600,8 @@ class Polygons(XYZ):
         """Export Polygons to file.
 
         Args:
-            pfile (str): Name of file
+            pfile: Output path, or a writable BytesIO/StringIO for XYZ and CSV.
+                Memory streams are written from their current position and left open.
             fformat (str): File format xyz/pol/csv/parquet
             attributes: If True or a list, attributes (additional columns) will be
                 preserved if supported by the file format (currently only supported
