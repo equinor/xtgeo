@@ -322,15 +322,16 @@ def import_rms_attr(pfile: FileWrapper, zname: str = "Z_TVDSS") -> dict[str, Any
             names.append(cname)
             _attrs[cname] = dtyx
 
-    dfr = pd.read_csv(
-        pfile.file,
-        sep=r"\s+",
-        skiprows=skiprows,
-        header=None,
-        names=names,
-        # pandas type stubs are overly strict about the dtype parameter
-        dtype=dtypes,  # type: ignore[arg-type]
-    )
+        rmsfile.seek(0)
+        dfr = pd.read_csv(
+            rmsfile,
+            sep=r"\s+",
+            skiprows=skiprows,
+            header=None,
+            names=names,
+            # pandas type stubs are overly strict about the dtype parameter
+            dtype=dtypes,  # type: ignore[arg-type]
+        )
 
     for col in dfr.columns[3:]:
         if col in _attrs:

@@ -18,9 +18,6 @@ from xtgeo.io._file import FileFormat, FileWrapper
 from xtgeo.xyz import XYZ, _xyz_io, _xyz_oper, _xyz_roxapi
 
 if TYPE_CHECKING:
-    import io
-    import pathlib
-
     from xtgeo.common.types import FileLike
     from xtgeo.surface.regular_surface import RegularSurface
     from xtgeo.well import Well
@@ -58,7 +55,7 @@ def _data_reader_factory(
 
 
 def _file_importer(
-    points_file: str | pathlib.Path | io.BytesIO,
+    points_file: FileLike,
     fformat: str | None = None,
 ) -> dict[str, Any]:
     """General function for points_from_file"""
@@ -194,9 +191,7 @@ def _wells_dfrac_importer(
     }
 
 
-def points_from_file(
-    pfile: str | pathlib.Path, fformat: str | None = "guess"
-) -> Points:
+def points_from_file(pfile: FileLike, fformat: str | None = "guess") -> Points:
     """Make an instance of a Points object directly from file import.
 
     Supported formats are:
@@ -210,7 +205,7 @@ def points_from_file(
 
 
     Args:
-        pfile: Name of file or pathlib object.
+        pfile: File path, or a text or byte stream for explicit rms_attr input.
         fformat: File format, xyz/pol/... Default is `guess` where file
             extension or file signature is parsed to guess the correct format.
 
