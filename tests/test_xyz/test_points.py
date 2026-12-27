@@ -996,3 +996,49 @@ def test_points_dataframe_property_setter_warns_and_sets_deep_copy() -> None:
 
     new_df.loc[0, "Z_TVDSS"] = 99.0
     assert points.get_dataframe(copy=False)["Z_TVDSS"].tolist() == [12.0]
+
+
+@pytest.mark.parametrize("nattrs", [19, 20, 45])
+def test_export_load_rms_attr_many_attributes(tmp_path: pathlib.Path, nattrs: int):
+    """There is no limit on the number of attributes in the RMS attributes format."""
+    names = [f"attr{i}" for i in range(nattrs)]
+    data = {"X_UTME": [1.0, 2.0], "Y_UTMN": [3.0, 4.0], "Z_TVDSS": [5.0, 6.0]}
+    data.update({name: [i, i + 0.5] for i, name in enumerate(names)})
+    points = Points(pd.DataFrame(data), attributes=dict.fromkeys(names, "float"))
+
+    points.to_file(tmp_path / "many.rmsattr", fformat="rms_attr", attributes=True)
+    reloaded = xtgeo.points_from_file(tmp_path / "many.rmsattr", fformat="rms_attr")
+
+    assert_frame_equal(reloaded.get_dataframe(), points.get_dataframe())
+
+
+def _lines(path: pathlib.Path) -> list[str]:
+    """Lines of a text file, without the empty ones that are written on Windows."""
+    return [line for line in path.read_text().splitlines() if line]
+
+
+def test_export_rms_attr_missing_values(tmp_path: pathlib.Path):
+    """Missing attribute values are UNDEF in the RMS attributes format."""
+    data = {
+        "X_UTME": [1.0, 2.0],
+        "Y_UTMN": [3.0, 4.0],
+        "Z_TVDSS": [5.0, 6.0],
+        "name": ["a", None],
+        "poro": [0.25, np.nan],
+    }
+    points = Points(pd.DataFrame(data), attributes={"name": "str", "poro": "float"})
+
+    points.to_file(tmp_path / "undef.rmsattr", fformat="rms_attr", attributes=True)
+    assert _lines(tmp_path / "undef.rmsattr") == [
+        "String name",
+        "Float poro",
+        "1.0 3.0 5.0 a 0.25",
+        "2.0 4.0 6.0 UNDEF UNDEF",
+    ]
+
+    # the missing text must not stop an export of the coordinates alone either
+    points.to_file(tmp_path / "coords.poi", fformat="xyz")
+    assert _lines(tmp_path / "coords.poi") == [
+        "1.0 3.0 5.0",
+        "2.0 4.0 6.0",
+    ]
