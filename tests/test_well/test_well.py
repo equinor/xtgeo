@@ -70,6 +70,55 @@ def fixture_create_well():
     return Well(25.0, 444.1, 464.1, "91/99-1", dfr)
 
 
+def test_well_from_dataframe_any_column_order() -> None:
+    """Coordinates are moved first, and the logs keep their order and metadata."""
+    facies = {1: "Channel", 2: "Crevasse"}
+    dfr = pd.DataFrame(
+        {
+            "Poro": [0.1, 0.2],
+            "Z_TVDSS": [1000.0, 1001.0],
+            "Facies": [1, 2],
+            "X_UTME": [444.0, 445.0],
+            "Y_UTMN": [464.0, 465.0],
+        }
+    )
+
+    well = Well(
+        df=dfr,
+        zonelogname="Facies",
+        wlogtypes={"Facies": "DISC"},
+        wlogrecords={"Facies": facies},
+    )
+
+    result = well.get_dataframe()
+    assert list(result) == ["X_UTME", "Y_UTMN", "Z_TVDSS", "Poro", "Facies"]
+    pd.testing.assert_frame_equal(result, dfr[list(result)], check_dtype=False)
+    assert well.lognames == ["Poro", "Facies"]
+    assert well.zonelogname == "Facies"
+    assert well.get_logtype("Facies") == "DISC"
+    assert well.get_logrecord("Facies") == facies
+    assert list(dfr) == ["Poro", "Z_TVDSS", "Facies", "X_UTME", "Y_UTMN"]
+
+
+@pytest.mark.parametrize(
+    "columns",
+    [
+        ["Poro", "X_UTME", "Y_UTMN", "Facies"],
+        ["X_UTME", "X_UTME", "Y_UTMN", "Z_TVDSS"],
+        ["X_UTME", "Y_UTMN", "Z_TVDSS", "Z_TVDSS"],
+    ],
+    ids=["missing", "duplicated", "duplicated_after_first_three"],
+)
+def test_well_from_dataframe_invalid_coordinates(columns: list[str]) -> None:
+    """A missing or duplicated coordinate column is still an error."""
+    dfr = pd.DataFrame([[1.0, 2.0, 3.0, 4.0]], columns=columns)
+
+    with pytest.raises(ValueError, match="Dataframe must include") as err:
+        Well(df=dfr)
+
+    assert str(columns) in str(err.value)
+
+
 def test_to_file_rms_ascii_precision(simple_well, tmp_path):
     """Test the public Well export exposes RMS ASCII precision."""
     default_file = tmp_path / "default.rmswell"
