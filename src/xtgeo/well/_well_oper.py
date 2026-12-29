@@ -467,14 +467,11 @@ def create_surf_distance_log(self, surf, name):
     if not isinstance(surf, RegularSurface):
         raise ValueError("Input surface is not a RegularSurface instance.")
 
-    # make a Points instance since points has the snap
-    zvalues = self.get_dataframe()[self.zname]
-    points = Points()
-    dframe = self.get_dataframe().iloc[:, 0:3]
-    points.set_dataframe(dframe)
-    points.snap_surface(surf)
-    snapped = points.get_dataframe(copy=False)[self.zname]
-    diff = snapped - zvalues
+    # sample the surface along the whole well, also where the surface is undefined, so
+    # that the result has the same rows as the well
+    xyz = self.get_dataframe(copy=False)[[self.xname, self.yname, self.zname]]
+    fence = surf.get_fence(xyz.to_numpy(dtype=float, copy=True))
+    diff = np.ma.filled(fence[:, 2], np.nan) - xyz[self.zname].to_numpy(dtype=float)
 
     # create log (default is force overwrite if it exists)
     self.create_log(name)

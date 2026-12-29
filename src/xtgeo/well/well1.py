@@ -1308,7 +1308,8 @@ class Well:
         """Make a log that is vertical distance to a regular surface.
 
         If the trajectory is above the surface (i.e. more shallow), then the
-        distance sign is positive.
+        distance sign is positive. The log is undefined where the surface is
+        undefined, or where the trajectory is outside the surface.
 
         Args:
             surf: The RegularSurface instance.
