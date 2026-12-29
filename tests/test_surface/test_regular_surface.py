@@ -1,6 +1,7 @@
 """Testing RegularSurface class with methods."""
 
 import logging
+import operator
 import pathlib
 import sys
 import warnings
@@ -841,11 +842,62 @@ def test_surface_comparisons(default_surface):
     cmp = surf1 > surf2
     np.testing.assert_equal(cmp, False)
 
+    cmp = surf1 >= surf2
+    np.testing.assert_equal(cmp, True)
+
     surf2.values[0, 0] = -2
     cmp = surf1 == surf2
     assert bool(cmp[0, 0]) is False
 
     assert id(surf1) == id1
+
+
+@pytest.mark.parametrize(
+    "oper",
+    [operator.lt, operator.le, operator.gt, operator.ge, operator.eq, operator.ne],
+)
+def test_surface_comparisons_different_geometry(oper):
+    """The other surface shall be resampled, as for surf1 - surf2 etc."""
+
+    def plane(ncol, xori):
+        """A surface where the value is the X coordinate."""
+        surf = xtgeo.RegularSurface(ncol=ncol, nrow=3, xinc=10, yinc=10, xori=xori)
+        surf.values = surf.get_xy_values()[0]
+        return surf
+
+    surf = plane(ncol=5, xori=0)
+    limit = plane(ncol=8, xori=-20)
+    limit.values = 50 - limit.values  # is 50, 40, 30, 20, 10 in the nodes of surf
+
+    result = oper(surf, limit)
+
+    assert result.shape == surf.values.shape
+    xvalues = np.array([0, 10, 20, 30, 40])
+    expected = oper(xvalues, 50 - xvalues)
+    for row in range(surf.nrow):
+        np.testing.assert_array_equal(result[:, row], expected)
+
+
+def test_surface_comparisons_outside_other():
+    """Nodes that are outside the other surface shall be undefined."""
+    surf = xtgeo.RegularSurface(ncol=5, nrow=3, xinc=10, yinc=10, values=1)
+    other = xtgeo.RegularSurface(ncol=5, nrow=3, xinc=10, yinc=10, xori=20, values=2)
+
+    result = surf < other
+
+    np.testing.assert_array_equal(
+        np.ma.getmaskarray(result)[:, 0], [True, True, False, False, False]
+    )
+    assert result.compressed().all()
+
+
+def test_surface_comparisons_keep_filesrc():
+    """A comparison does not change the surface, hence keep the file source."""
+    surf = xtgeo.RegularSurface(ncol=5, nrow=3, xinc=10, yinc=10, values=1)
+    surf.filesrc = "some.gri"
+
+    assert (surf >= 1).all()
+    assert surf.filesrc == "some.gri"
 
 
 @pytest.mark.filterwarnings("ignore:Default values*")

@@ -31,6 +31,7 @@ VALID_OPER = (
     "lt",
     "gt",
     "le",
+    "ge",
     "eq",
     "ne",
 )
@@ -82,22 +83,23 @@ def operations_two(self, other, oper="add"):
 
     # comparisons:
     elif oper == "lt":
-        retvalue = self.values < other.values
+        retvalue = self.values < useother.values
     elif oper == "gt":
-        retvalue = self.values > other.values
+        retvalue = self.values > useother.values
     elif oper == "le":
-        retvalue = self.values <= other.values
+        retvalue = self.values <= useother.values
     elif oper == "ge":
-        retvalue = self.values >= other.values
+        retvalue = self.values >= useother.values
     elif oper == "eq":
-        retvalue = self.values == other.values
+        retvalue = self.values == useother.values
     elif oper == "ne":
-        retvalue = self.values != other.values
+        retvalue = self.values != useother.values
 
     if useother is not other:
         del useother
 
-    self._filesrc = "Calculated"
+    if retvalue is None:
+        self._filesrc = "Calculated"
 
     # return None or a boolean array
     return retvalue
