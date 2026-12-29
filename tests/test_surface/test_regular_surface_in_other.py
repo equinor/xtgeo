@@ -104,6 +104,33 @@ def test_operations_inside_outside_polygon_minimal(oper, value, inside, expected
 
 
 @pytest.mark.parametrize(
+    "value, inside, expected",
+    [
+        #         O   O   O   I  I   O   I   I  I
+        # orig  [10, 10, 10, 20, 0, 10, 10, 10, 1]
+        (0, True, [10, 10, 10, 0, 0, 10, 0, 0, 0]),
+        (0, False, [0, 0, 0, 20, 0, 0, 10, 10, 1]),
+        # zero in the first (outside) and the last (inside) node
+        ([0, 2, 2, 2, 2, 2, 2, 2, 0], True, [10, 10, 10, 10, 0, 10, 5, 5, 0]),
+        ([0, 2, 2, 2, 2, 2, 2, 2, 0], False, [0, 5, 5, 20, 0, 5, 10, 10, 1]),
+    ],
+)
+def test_divide_by_zero_in_polygon(value, inside, expected):
+    """Nodes on the other side of the polygon shall keep their values."""
+    poly = xtgeo.Polygons(SMALL_POLY + SMALL_POLY_OVERLAP)
+
+    if isinstance(value, list):
+        divisor = SF1.copy()
+        divisor.values = np.array(value, dtype=float)
+        value = divisor
+
+    surf = SF1.copy()
+    surf.operation_polygons(poly, value, inside=inside, opname="div")
+
+    np.testing.assert_array_equal(surf.values.ravel(), expected)
+
+
+@pytest.mark.parametrize(
     "oper, inside, expected",
     [
         ("add", True, 31.2033),
