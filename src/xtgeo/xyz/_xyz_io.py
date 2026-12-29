@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import itertools
 from copy import deepcopy
 from io import StringIO
 from typing import TYPE_CHECKING, Any, Iterable, Literal, TypeGuard
@@ -298,7 +299,8 @@ def import_rms_attr(pfile: FileWrapper, zname: str = "Z_TVDSS") -> dict[str, Any
     skiprows = 0
 
     with pfile.get_text_stream_read() as rmsfile:
-        for iline in range(20):
+        # one header line per attribute, with no upper limit on the number of them
+        for iline in itertools.count():
             fields = rmsfile.readline().split()
             if len(fields) != 2:
                 skiprows = iline
@@ -476,7 +478,9 @@ def export_rms_attr(
         return 0
 
     columns = [xyz._xname, xyz._yname, xyz.zname]
-    df.fillna(value=999.0, inplace=True)
+    # 999.0 marks an undefined coordinate; attributes are handled further below
+    fill_columns = columns + ([xyz._pname] if _is_polygons(xyz) else [])
+    df.fillna({col: 999.0 for col in fill_columns if col in df.columns}, inplace=True)
 
     mode = "w"
 
@@ -530,6 +534,8 @@ def export_rms_attr(
                         df[col] = df[col].replace(UNDEF_INT, "UNDEF")
                     elif xyz._attrs[col] == "float":
                         df[col] = df[col].replace(UNDEF, "UNDEF")
+                    if df[col].isna().any():
+                        df[col] = df[col].astype(object).fillna("UNDEF")
 
     elif not attributes:
         df = df[[xyz._xname, xyz._yname, xyz.zname]]
