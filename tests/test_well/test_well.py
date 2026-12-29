@@ -783,6 +783,26 @@ def test_create_surf_distance_log(loadwell1, testdata_path):
     assert np.isnan(well.get_dataframe().loc[0, "DIST_BASE_NEW"])
 
 
+def test_create_surf_distance_log_partly_undefined():
+    """The distances stay at the correct depths if the surface is partly undefined."""
+    # dipping surface for X in [0, 100], undefined between X=40 and X=60
+    values = np.ma.array([[1000.0 + 10 * i] * 3 for i in range(11)])
+    values[5, :] = np.ma.masked
+    surf = xtgeo.RegularSurface(ncol=11, nrow=3, xinc=10, yinc=10, values=values)
+
+    # the well enters the surface area at X=0 and leaves it at X=100
+    xvals = np.arange(-15.0, 120.0, 10.0)
+    zvals = np.linspace(900.0, 1100.0, xvals.size)
+    dfr = pd.DataFrame({"X_UTME": xvals, "Y_UTMN": 10.0, "Z_TVDSS": zvals})
+    well = Well(0.0, 0.0, 0.0, "W-1", dfr)
+
+    well.create_surf_distance_log(surf, name="DIST")
+
+    defined = (xvals > 0) & (xvals < 100) & ((xvals < 40) | (xvals > 60))
+    expected = np.where(defined, 1000.0 + xvals - zvals, np.nan)
+    np.testing.assert_allclose(well.get_dataframe()["DIST"], expected)
+
+
 def test_create_surf_distance_log_more(tmp_path, loadwell1, testdata_path):
     """Test making a log which is distance to a surface and do some operations.
 
