@@ -3467,7 +3467,8 @@ class RegularSurface:
                 self._values += vals
             else:
                 vals = ma.zeros((self.ncol, self.nrow), order="C", dtype=apply_dtype)
-                self._values = vals + float(values)
+                vals = ma.masked_greater(vals + float(values), self.undef_limit)
+                self._values = ma.masked_invalid(vals, copy=False)
 
         elif isinstance(values, (list, tuple, np.ndarray)):  # ie values ~ list-like
             vals = ma.array(values, order="C", dtype=apply_dtype)

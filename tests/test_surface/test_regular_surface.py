@@ -116,6 +116,39 @@ def test_default_undef_value_is_masked_by_undef_limit():
     )
 
 
+@pytest.mark.parametrize(
+    "value, masked",
+    [
+        (float("nan"), True),
+        (float("inf"), True),
+        (float("-inf"), True),
+        (xtgeo.UNDEF, True),
+        (np.nextafter(xtgeo.UNDEF_LIMIT, np.inf), True),
+        (xtgeo.UNDEF_LIMIT, False),
+    ],
+)
+def test_undefined_values_are_masked_the_same_for_scalar_and_array_input(value, masked):
+    kwargs = {"ncol": 2, "nrow": 2, "xinc": 1.0, "yinc": 1.0}
+    array = np.full((2, 2), value)
+
+    reassigned = xtgeo.RegularSurface(**kwargs, values=0.0)
+    reassigned.values = value
+    from_1d = xtgeo.RegularSurface(**kwargs, values=0.0)
+    from_1d.set_values1d(array.ravel())
+
+    surfaces = [
+        xtgeo.RegularSurface(**kwargs, values=value),
+        reassigned,
+        xtgeo.RegularSurface(**kwargs, values=array),
+        xtgeo.RegularSurface(**kwargs, values=np.ma.array(array)),
+        from_1d,
+    ]
+
+    for surf in surfaces:
+        np.testing.assert_array_equal(np.ma.getmaskarray(surf.values), masked)
+        assert surf.nactive == (0 if masked else 4)
+
+
 @pytest.mark.parametrize("undef", [-999.0, 9999999.0])
 def test_custom_undef_value_is_not_masked_by_value_assignment(undef):
     """Document current bug: custom undef is ignored during value masking.
