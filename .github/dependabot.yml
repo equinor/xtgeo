@@ -24,7 +24,7 @@ updates:
       - dependency-name: "pandas"
         versions: [">=3.0.0"]
       - dependency-name: "sphinx-tabs"
-        versions: [">=3.4.5"]
+        versions: [">1.1.13"]
       - dependency-name: "swig"
         versions: [">=4.3.0"]
       - dependency-name: "pytest"
