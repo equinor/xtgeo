@@ -55,7 +55,8 @@ def rescale(self, delta=0.15, tvdrange=None):
     dfr1 = dfr[start:startt]
     dfr2 = dfr[stopt:stop]
 
-    nentry = int(round((stopt - startt) / delta))
+    # nentry samples give nentry - 1 intervals, so add one to honour delta
+    nentry = int(round((stopt - startt) / delta)) + 1
 
     dfr = dfr.reindex(dfr.index.union(np.linspace(startt, stopt, num=nentry)))
     dfr = dfr.interpolate("index", limit_area="inside").loc[

@@ -639,6 +639,45 @@ def test_rescale_well(loadwell1):
     assert df1["Poro"].mean() == pytest.approx(df2["Poro"].mean(), abs=0.001)
 
 
+def test_rescale_well_honours_delta():
+    """The rescaled MD step shall be delta, and the end points shall be kept."""
+    md = np.arange(0.0, 101.0, 1.0)
+    dfr = pd.DataFrame(
+        {
+            "X_UTME": np.zeros(md.size),
+            "Y_UTMN": np.zeros(md.size),
+            "Z_TVDSS": md,
+            "MDEPTH": md,
+            "Poro": md / 100.0,
+        }
+    )
+    well = xtgeo.Well(wname="W1", df=dfr, mdlogname="MDEPTH")
+
+    well.rescale(delta=10)
+
+    rescaled = well.get_dataframe()
+    assert rescaled["MDEPTH"].tolist() == pytest.approx(list(np.arange(0, 101, 10)))
+    assert rescaled["Poro"].tolist() == pytest.approx(list(np.arange(0, 1.01, 0.1)))
+
+
+def test_rescale_well_coarse_delta():
+    """A delta of half the interval shall give the two halves, not a single step."""
+    md = np.arange(0.0, 101.0, 1.0)
+    dfr = pd.DataFrame(
+        {
+            "X_UTME": np.zeros(md.size),
+            "Y_UTMN": np.zeros(md.size),
+            "Z_TVDSS": md,
+            "MDEPTH": md,
+        }
+    )
+    well = xtgeo.Well(wname="W1", df=dfr, mdlogname="MDEPTH")
+
+    well.rescale(delta=50)
+
+    assert well.get_dataframe()["MDEPTH"].tolist() == pytest.approx([0.0, 50.0, 100.0])
+
+
 def test_rescale_well_tvdrange(tmp_path, testdata_path):
     """Rescale (resample) a well to a finer increment within a TVD range"""
 
@@ -665,7 +704,7 @@ def test_rescale_well_tvdrange_coarsen_upper(tmp_path, testdata_path):
     mywell = xtgeo.well_from_file(testdata_path / WELL1)
     mywell.rescale(delta=20, tvdrange=(0, 1200))
     mywell.to_file(tmp_path / "wll1_rescale_coarsen.w")
-    assert mywell.get_dataframe().iat[10, 3] == pytest.approx(365.8254, abs=0.1)
+    assert mywell.get_dataframe().iat[10, 3] == pytest.approx(370.6107, abs=0.1)
 
 
 def test_fence1(testdata_path):
