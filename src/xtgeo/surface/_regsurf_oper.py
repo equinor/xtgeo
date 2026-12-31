@@ -514,17 +514,18 @@ def operation_polygons(self, poly, value: float | Any, opname="add", inside=True
     elif opname == "div":
         # Dividing a map of zero is always a hazzle; try to obtain 0.0
         # as result in these cases
-        if 0.0 in value:
+        selected = proxy.values == 1
+        zeros = np.ma.filled(selected & (value == 0.0), False)
+        if zeros.any():
             xtg.warn(
                 "Dividing a surface with value = 0.0 or surface with zero "
                 "elements; may get unexpected results, will try to "
                 "achieve zero values as result!"
             )
 
-        result.values = np.ma.where(value == 0.0, 0.0, result.values)
-        proxy.values = np.ma.where(value == 0.0, 0, proxy.values)
+        result.values = np.ma.where(zeros, 0.0, result.values)
         result.values = np.ma.where(
-            proxy.values == 1, result.values / value, result.values
+            selected & ~zeros, result.values / value, result.values
         )
 
     elif opname == "set":
