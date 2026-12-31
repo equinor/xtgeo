@@ -74,6 +74,28 @@ def test_polygons_io_file_roundtrip(testdata_path, tmp_path):
     )
 
 
+def test_rms_attr_without_attributes_preserves_polygon_boundaries(
+    tmp_path: pathlib.Path,
+) -> None:
+    """Check that RMS export without attributes separates polygons with 999 rows."""
+    polygons = Polygons(
+        [
+            (10.0, 20.0, 30.0, 0),
+            (11.0, 21.0, 31.0, 0),
+            (12.0, 22.0, 32.0, 1),
+            (13.0, 23.0, 33.0, 1),
+        ]
+    )
+    path = tmp_path / "polygons.xyz"
+
+    assert polygons.to_file(path, fformat="rms_attr") == 6
+
+    restored = xtgeo.polygons_from_file(path, fformat="xyz")
+    assert_frame_equal(
+        restored.get_dataframe(), polygons.get_dataframe(), check_dtype=False
+    )
+
+
 def test_polygons_io_with_attrs(polygons_with_attrs, tmp_path):
     """Test roundtrip of polygons with attributes from file and back.
 
