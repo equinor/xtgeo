@@ -3276,6 +3276,12 @@ class RegularSurface:
             zoneprop: 3D numpy to a zone property
             zone_minmax: a tuple with from-to zones to combine
                 (e.g. (1,3))
+            coarsen (int): Use every Nth grid position along both horizontal
+                axes. Defaults to 1 (no subsampling). Larger values can speed
+                up gridding at the cost of spatial detail.
+            zone_avg (bool): Average each column within each selected zone,
+                weighted by DZ, before gridding. This can speed up gridding
+                at the cost of detail. Defaults to False.
 
         Returns:
             Nothing explicit, but updates the surface object.
