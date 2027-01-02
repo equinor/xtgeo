@@ -177,6 +177,25 @@ class _XYZData:
         else:
             raise ValueError(f"Input name is not a string: {name}")
 
+    def _ensure_coordinates_first(self) -> None:
+        """Ensure that X, Y, Z are the first three columns, in that order.
+
+        The input columns can come in any order. The coordinate columns are moved to
+        the front if needed, while the other columns keep their relative order.
+        """
+        coords = [self._xname, self._yname, self._zname]
+        columns = list(self._df.columns)
+
+        if any(columns.count(name) != 1 for name in coords):
+            raise ValueError(
+                f"Dataframe must include '{self._xname}', '{self._yname}' "
+                f"and '{self._zname}' exactly once, got {columns}"
+            )
+
+        if columns[:3] != coords:
+            others = [name for name in columns if name not in coords]
+            self._df = self._df[coords + others].copy()
+
     def _infer_attr_dtypes(self) -> None:
         """Return as dict on form {"X_UTME": _AttrType.CONT, "FACIES": _AttrType.DISC}.
 
@@ -359,11 +378,7 @@ class _XYZData:
         if self._hash == hash_proposed:
             return False
 
-        if list(self._df.columns[:3]) != [self._xname, self._yname, self._zname]:
-            raise ValueError(
-                f"Dataframe must include '{self._xname}', '{self._yname}' "
-                f"and '{self._zname}', got {list(self._df.columns[:3])}"
-            )
+        self._ensure_coordinates_first()
 
         # order matters:
         self._ensure_consistency_attr_types()
